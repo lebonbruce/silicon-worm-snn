@@ -1,0 +1,20 @@
+services:
+  qasr-shell:
+    image: qasr-dev:latest   # 复用已构建的镜像，禁止用 --build 重建
+    container_name: qasr-shell
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    volumes:
+      - .:/app
+      - ./output:/app/output
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+    working_dir: /app
+    stdin_open: true
+    tty: true
+    command: ["sleep", "infinity"]
